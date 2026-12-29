@@ -35,3 +35,11 @@ The frame figures describe the bench receiver. In-water video latency, endurance
 [Build, electronics, and pool-test replay](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/) · [Hydrodynamic study](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/#hydrodynamic-analysis)
 
 [All projects](https://github.com/MatthewSak/engineering-portfolio)
+
+## Engineering report and project files
+
+[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
+
+- [Simulation inputs, outputs, and reproduction notes](simulation/README.md)
+
+- [Original project media and mechanical viewer files](media/README.md)

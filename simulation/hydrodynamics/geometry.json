@@ -1,0 +1,60 @@
+{
+  "bounds_mm": [
+    [
+      -129.23033142089844,
+      -516.0,
+      -97.8
+    ],
+    [
+      129.18858337402344,
+      397.5,
+      64.0
+    ]
+  ],
+  "dimensions_mm": [
+    258.4189147949219,
+    913.5,
+    161.8
+  ],
+  "projected_area_m2": {
+    "frontal": {
+      "0.5": 0.020652,
+      "0.25": 0.0205091875,
+      "0.125": 0.02040375
+    },
+    "side": {
+      "0.5": 0.1060175,
+      "0.25": 0.1058250625,
+      "0.125": 0.10562225
+    },
+    "plan": {
+      "0.5": 0.11340475,
+      "0.25": 0.1131373125,
+      "0.125": 0.11292346875
+    }
+  },
+  "components": 72,
+  "triangles": 218990,
+  "sources_sha256": {
+    "work/portfolio-20260928-v1/cad/hull.stl": "d05728efa19bfd79faa78a1bd5ec464a1061ffc93463b16905cc83c94fa7e891",
+    "work/portfolio-20260928-v1/cad/front_plug.stl": "d99994e96e0e19c0450baa358424720564e47b2084101301179448e904c09b4e",
+    "work/portfolio-20260928-v1/cad/nose_fairing.stl": "efe7c04193b01c927153f5bd320dbdde52b54200107d41f2c764518b93fae506",
+    "work/portfolio-20260928-v1/cad/rear_plug.stl": "eff07a79df98730d3925553a6779e86219bba85fc52903356c2f29a0d195fb31",
+    "work/portfolio-20260928-v1/cad/spacer.stl": "bffc05c94e2d94c1c749ff34a2dc0f12e03f80b321f9ab7a6a95ca913191b7e0",
+    "work/portfolio-20260928-v1/cad/tail.stl": "757a2dd7e128509c350044b7d4d6ebab3e17251990434ccadca66b2334b3bf85",
+    "work/portfolio-20260928-v1/cad/thruster_left.stl": "74c92d216c39fb7d716d089fe6d907a5f8394a4ceebf5d9a077cc9024abebff2",
+    "work/portfolio-20260928-v1/cad/thruster_right.stl": "0c88bdc8c494d6cee316204bf646a9c574b3892de646b021544a3c5bbaf4851b",
+    "work/portfolio-20260928-v1/cad/pressure_probe.stl": "47e1245eb8134d9e4bc589d963221a98d29077fc2dab5cd326306c8ae1f6efac",
+    "work/portfolio-20260928-v1/cad/dome.stl": "636173f90dd0eb897edae36b00de00509a5c6ad77bae764bacaba84ad7473981",
+    "outputs/compact_nose_light_v36_20261005/viewer_meshes.json.gz": "d9add6ecd53dfaf3fdf57f39971a77ce98a414c238399ddbcaf94ddfe9c9493d",
+    "outputs/streamlined_ballast_closure_v28_20261005/viewer_meshes.json.gz": "4ba4f8630a23abb8dee23253f12f82b3602f6c81fe831dcbaf02d154ca3118bf"
+  },
+  "notes": [
+    "Full external design assembly, not an as-built scan or new print release.",
+    "V8 tail, V17 shells, V28 closures and V36 light housing.",
+    "Purchased components are dimensional proxies; accessories use quantized presentation meshes.",
+    "Electronics, ballast strips, internal hoses/wires, seals, main rubber sleeve/clamps and deployed tether omitted.",
+    "Triangle projection rasterized at 0.5, 0.25 and 0.125 mm; convergence does not establish real-world accuracy.",
+    "No CFD or flow solution; geometry unchanged."
+  ]
+}

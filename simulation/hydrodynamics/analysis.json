@@ -1,0 +1,118 @@
+{
+  "study_date": "2026-10-06",
+  "method": "Analytical sensitivity study, not CFD",
+  "assumptions": {
+    "rho_kg_m3": 998.0,
+    "nu_m2_s": 1e-06,
+    "g_m_s2": 9.81,
+    "water": "nominal freshwater near 20 C",
+    "reference_frontal_area_m2": 0.02040375,
+    "vehicle_Cd_scenarios": [
+      0.3,
+      1.2
+    ],
+    "cable_Cd_scenarios": [
+      0.8,
+      1.2,
+      1.6
+    ],
+    "coefficient_status": "Analyst-selected scenarios, not measurements or confidence bounds",
+    "flow": "Fully submerged steady axial body flow; straight uniform cable in crossflow; waves and propulsion interaction omitted"
+  },
+  "tube_outer_envelope_L": 5.497787143782138,
+  "tube_gross_internal_L": 4.857844720245897,
+  "bare_tube_frontal_area_m2": 0.007853981633974483,
+  "nominal_ballast_L": 0.5,
+  "nominal_ballast_mass_change_kg": 0.499,
+  "nominal_ballast_weight_change_N": 4.89519,
+  "nominal_fixed_weights_kg": 3.42,
+  "model_thruster_spacing_m": 0.172,
+  "sealed_air_pressure_rise_kPa": {
+    "2": 33.766666666666666,
+    "3": 20.259999999999998,
+    "4": 14.471428571428572
+  },
+  "raster_refinement_change_percent": {
+    "frontal": 0.5167554983765391,
+    "side": 0.19201683357436183,
+    "plan": 0.18937051116754494
+  },
+  "speed_sweep": [
+    {
+      "speed_m_s": 0.1,
+      "Re_hull": 70000.0,
+      "Re_cable": 380.00000000000006,
+      "vehicle_drag_Cd03_N": 0.030544413750000002,
+      "vehicle_drag_Cd12_N": 0.12217765500000001,
+      "cable_10m_crossflow_Cd12_N": 0.22754400000000005,
+      "cable_45_72m_crossflow_Cd12_N": 1.0403311680000003,
+      "dynamic_head_mm": 0.509683995922528
+    },
+    {
+      "speed_m_s": 0.2,
+      "Re_hull": 140000.0,
+      "Re_cable": 760.0000000000001,
+      "vehicle_drag_Cd03_N": 0.12217765500000001,
+      "vehicle_drag_Cd12_N": 0.48871062000000004,
+      "cable_10m_crossflow_Cd12_N": 0.9101760000000002,
+      "cable_45_72m_crossflow_Cd12_N": 4.161324672000001,
+      "dynamic_head_mm": 2.038735983690112
+    },
+    {
+      "speed_m_s": 0.3,
+      "Re_hull": 210000.0,
+      "Re_cable": 1140.0,
+      "vehicle_drag_Cd03_N": 0.27489972374999994,
+      "vehicle_drag_Cd12_N": 1.0995988949999997,
+      "cable_10m_crossflow_Cd12_N": 2.0478959999999997,
+      "cable_45_72m_crossflow_Cd12_N": 9.362980512,
+      "dynamic_head_mm": 4.587155963302752
+    },
+    {
+      "speed_m_s": 0.4,
+      "Re_hull": 280000.0,
+      "Re_cable": 1520.0000000000002,
+      "vehicle_drag_Cd03_N": 0.48871062000000004,
+      "vehicle_drag_Cd12_N": 1.9548424800000002,
+      "cable_10m_crossflow_Cd12_N": 3.640704000000001,
+      "cable_45_72m_crossflow_Cd12_N": 16.645298688000004,
+      "dynamic_head_mm": 8.154943934760448
+    },
+    {
+      "speed_m_s": 0.5,
+      "Re_hull": 350000.0,
+      "Re_cable": 1900.0,
+      "vehicle_drag_Cd03_N": 0.7636103437499999,
+      "vehicle_drag_Cd12_N": 3.0544413749999997,
+      "cable_10m_crossflow_Cd12_N": 5.688599999999999,
+      "cable_45_72m_crossflow_Cd12_N": 26.008279199999997,
+      "dynamic_head_mm": 12.7420998980632
+    },
+    {
+      "speed_m_s": 0.6,
+      "Re_hull": 420000.0,
+      "Re_cable": 2280.0,
+      "vehicle_drag_Cd03_N": 1.0995988949999997,
+      "vehicle_drag_Cd12_N": 4.398395579999999,
+      "cable_10m_crossflow_Cd12_N": 8.191583999999999,
+      "cable_45_72m_crossflow_Cd12_N": 37.451922048,
+      "dynamic_head_mm": 18.34862385321101
+    },
+    {
+      "speed_m_s": 0.8,
+      "Re_hull": 560000.0,
+      "Re_cable": 3040.0000000000005,
+      "vehicle_drag_Cd03_N": 1.9548424800000002,
+      "vehicle_drag_Cd12_N": 7.819369920000001,
+      "cable_10m_crossflow_Cd12_N": 14.562816000000003,
+      "cable_45_72m_crossflow_Cd12_N": 66.58119475200002,
+      "dynamic_head_mm": 32.61977573904179
+    }
+  ],
+  "limitations": [
+    "CAD projections include component proxies and are not an as-built survey.",
+    "No measured CG, CB, Cd, thrust curve, actual bag fill, cable shape or current profile.",
+    "Cable result is distributed fluid force, not predicted load at the vehicle connector.",
+    "No maximum speed, electrical power, endurance, dynamic stability or depth rating is established."
+  ]
+}
