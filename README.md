@@ -1,10 +1,12 @@
-# Tethered underwater robot
+# Tethered Underwater ROV
 
 **Matthew Sakhno · Independent project · 2026**
 
 I designed, built, and pool-tested a modular remotely operated vehicle with live browser video, two ESP32s, and an Ethernet tether. I used a narrow PVC hull and a removable sled so I could service the electronics and ballast plumbing on the bench.
 
-![Assembled tethered underwater vehicle with a transparent camera dome and twin rear thrusters](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/media/assembled-underwater-rov.webp)
+[Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [Firmware and pilot console](firmware/README.md) · [Engineering report](docs/engineering-report.pdf)
+
+![Assembled tethered underwater vehicle with a transparent camera dome and twin rear thrusters](media/assembled-underwater-rov.webp)
 
 | Subsystem | Implementation |
 |---|---|
@@ -14,6 +16,14 @@ I designed, built, and pool-tested a modular remotely operated vehicle with live
 | Control link | Ethernet video, commands, and telemetry over a single tether |
 
 ## How it works
+
+```mermaid
+flowchart LR
+    Camera["ESP32-CAM<br/>JPEG capture"] -->|"SPI frames"| Control["ESP32<br/>Control and telemetry"]
+    Sensors["Depth, heading,<br/>battery and leak inputs"] --> Control
+    Control -->|"Actuator commands"| Motion["Twin thrusters<br/>and ballast pump"]
+    Control <-->|"W5500 Ethernet tether"| Browser["Pilot laptop<br/>Browser console"]
+```
 
 An ESP32-CAM captures JPEG frames and sends them over SPI to the main ESP32. That controller drives the thrusters and ballast pump, reads the sensors, and uses a W5500 Ethernet interface to communicate with a laptop. The browser combines the camera feed, controls, and telemetry.
 
@@ -31,6 +41,14 @@ A console outage test recovered video and brought the controller back to idle wi
 | Control modes | Exercised depth and heading hold with video and telemetry running |
 
 The frame figures describe the bench receiver. In-water video latency, endurance, calibrated hold accuracy, and deeper seal performance remain next tests.
+
+## Simulation plots
+
+![Two plots showing simulated drag for faired and exposed light housings, and analytical hull and tether force versus flow speed](media/figures/hydrodynamics-overview.png)
+
+The left plot compares four viscous CFD cases at **0.30 m/s**. The right plot shows separate analytical scenarios for the hull and for two straight tether lengths in crossflow. The chart values are model predictions. The powered pool trials at **2 m** are documented in the test table above.
+
+[CFD comparison data](simulation/viscous/comparison.csv) · [Analytical speed sweep](simulation/hydrodynamics/speed-sweep.csv) · [Plot source](simulation/plots/render_readme_plots.py) · [Full SU2 archive](https://github.com/MatthewSak/underwater-rov/releases/tag/simulation-record-v1)
 
 [Build, electronics, and pool-test replay](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/) · [Hydrodynamic study](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/#hydrodynamic-analysis)
 
