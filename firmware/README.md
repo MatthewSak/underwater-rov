@@ -35,6 +35,8 @@ From this directory, run `python3 dashboard/server.py --operating` and open `htt
 
 Run `sh tests/run.sh` with C++17, Python 3 and Node.js available. The test runner uses local mocks for the controller and exercises the browser logic without connected hardware. The original host tests and firmware sources are preserved. The runner resolves Node.js from `PATH` or `NODE` so it works outside the build computer.
 
+The [ESP32/W5500 recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tether-recovery/#reproduce) shows how to compile the separate recovery policy and control-task tests, and explains how those checks relate to the controlled console-outage test.
+
 ## Verification
 
 Both sketches compiled from this source with Arduino-ESP32 3.3.11 and the flags above. The integrated controller used 685,105 bytes of flash and 50,696 bytes of global RAM. The camera target used 372,553 bytes of flash and 34,244 bytes of global RAM. The host checks passed for framing, browser controls, sensor handling, network recovery, and the SPI camera protocol.

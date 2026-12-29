@@ -6,6 +6,8 @@ I designed, built, and pool-tested a modular remotely operated vehicle with live
 
 [Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [Firmware and pilot console](firmware/README.md) · [Engineering report](docs/engineering-report.pdf)
 
+[ESP32/W5500 tether recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tether-recovery/) · Stop acknowledgement, idle reconnect, and reproducible host tests.
+
 ![Assembled tethered underwater vehicle with a transparent camera dome and twin rear thrusters](media/assembled-underwater-rov.webp)
 
 | Subsystem | Implementation |
