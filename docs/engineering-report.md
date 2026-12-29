@@ -32,6 +32,8 @@ The camera controller sends JPEG frames over a dedicated SPI link, leaving the o
 
 The console clears motion on control release or loss of fresh communication. On reconnect, the firmware discards stale commands, rebuilds Ethernet services and waits at idle for a new pilot input. A separate leak input latches a software stop for the thrusters and pump and displays a warning. The battery connection remains energized during that state.
 
+Both published sketches compiled with Arduino-ESP32 3.3.11 using their recorded operating configurations. Host checks passed for packet framing, pilot-console behavior, sensor handling, network recovery, and the SPI camera link. The [firmware index](../firmware/README.md) records the exact build commands and memory use.
+
 ## Physical tests
 
 | Test | Published result | Next measurement |
@@ -71,8 +73,10 @@ The physical operating evidence in the build log comes from powered pool trials 
 ## Repository files and reproduction
 
 - [Simulation index](../simulation/README.md) lists the original public calculation data, solver packages, external assembly and structural report.
+- [Firmware and pilot console](../firmware/README.md) includes the recorded ESP32 controller and ESP32-CAM sketches, browser interface, local server, and host tests. The firmware README records the build targets and flags.
 - [Hydrodynamic calculations](../simulation/hydrodynamics/) run with `python3 analysis.py` in a working copy containing `geometry.json`. This regenerates the JSON and CSV outputs.
 - [Viscous study archive](../simulation/viscous/viscous-study.zip) includes the case files and `REPRODUCE.txt` for SU2. It documents the frozen iteration limits, saved audits and geometry restoration steps. Copy a case before a rerun to preserve the published outputs.
+- [Full viscous simulation release](https://github.com/MatthewSak/underwater-rov/releases/tag/simulation-record-v1) preserves the complete archive with volume meshes, volume fields, and streamline samples.
 - [Potential-flow archive](../simulation/potential-flow/potential-flow-study.zip) includes the solver, mesh study, `requirements.txt` and commands in `README.txt`. The verification includes the sphere benchmark and streamline clearance checks.
 - [External assembly model](../simulation/models/AUV-full-external-assembly-20261006.glb) shows the published design packaging. Its CAD proxies are used for visual context and, where documented, as input for the computational envelope.
 - [Structural study](../simulation/structural/AUV-structural-study-v4.pdf) records the cases, material assumptions, verification and elastic outputs.

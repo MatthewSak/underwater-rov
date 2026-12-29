@@ -40,6 +40,8 @@ The frame figures describe the bench receiver. In-water video latency, endurance
 
 [Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
 
+- [ESP32 firmware, pilot console, and host tests](firmware/README.md)
 - [Simulation inputs, outputs, and reproduction notes](simulation/README.md)
+- [Full SU2 simulation archive with volume meshes](https://github.com/MatthewSak/underwater-rov/releases/tag/simulation-record-v1)
 
 - [Original project media and mechanical viewer files](media/README.md)

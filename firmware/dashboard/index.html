@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUV · tether console</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0e141b;color:#e5eef8}
+*{box-sizing:border-box}body{max-width:1060px;margin:0 auto;padding:24px}header{display:flex;justify-content:space-between;gap:16px;align-items:center}h1{font-size:24px;margin:0}h2{font-size:18px;margin-top:0}p{line-height:1.5;color:#adbed0}main{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:20px}section{background:#18232e;border:1px solid #2c3a48;border-radius:12px;padding:18px;margin-bottom:18px}button,select{font:inherit;padding:12px;border:1px solid #52677d;border-radius:8px;color:#fff;background:#25394d}button{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}button:disabled{opacity:.4;cursor:not-allowed}.hold{background:#225c88;min-height:56px;width:100%;margin-top:10px}.held{background:#b77d14}.stop{background:#b73138;border-color:#e66368;font-weight:700;min-height:52px}label{display:block;margin:14px 0 8px}input[type=range]{width:100%;accent-color:#58bcf4}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}.status{font-size:13px;padding:8px 12px;border-radius:20px;background:#4a2832;color:#ffbac0}.status.ok{background:#163f35;color:#94eacb}img{display:block;width:100%;min-height:180px;object-fit:contain;background:#0b1117;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;margin-bottom:0}.note{font-size:13px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ballast-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}output{float:right;color:#a2dcff}.error{color:#ffb1b5}#message{min-height:24px}a{color:#a2dcff}@media(max-width:760px){main{grid-template-columns:1fr}body{padding:14px}.ballast-controls{grid-template-columns:1fr}}
+</style>
+<style>
+fieldset{border:1px solid #3a4a5a;border-radius:8px;margin:16px 0;padding:8px 12px}legend{font-size:14px;color:#b9d9ef}fieldset label{margin:9px 0}.note{font-size:14px}input[type=number]{font:inherit;max-width:100%;width:150px;padding:9px;border:1px solid #52677d;border-radius:7px;background:#0e1924;color:#e5eef8}input:disabled{opacity:.5}#applyConfiguration,#applyCalibration{width:100%;background:#24546f}#disarm{border-color:#d18f43}#hardwareState,#calibrationState{margin-bottom:14px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8dd1ff;outline-offset:3px}header{position:sticky;top:0;z-index:2;background:#0e141b;padding:10px 0}header .row{justify-content:flex-end}
+</style>
+</head>
+<body>
+<header><div><h1>AUV · tether console</h1><p class="note">One Ethernet tether · main controller + SPI camera</p></div><div class="row"><span id="connection" class="status">Disconnected</span><button id="stop" class="stop">STOP EVERYTHING</button></div></header>
+<main><div>
+<section><h2>Live camera</h2><img id="camera" alt="Waiting for camera feed"><p id="cameraState" class="note">Waiting for camera status</p>
+<div class="row"><select id="cameraMode" aria-label="Camera resolution" disabled><option value="qvga">320 × 240 · faster</option><option value="vga">640 × 480</option><option value="svga" selected>800 × 600 · starting profile</option><option value="xga">1024 × 768</option><option value="sxga">1280 × 1024</option><option value="uxga">1600 × 1200 · maximum detail</option></select><button id="cameraToggle" disabled>Pause video</button></div>
+<label for="cameraQuality">JPEG quality <output id="cameraQualityValue">20</output></label><input id="cameraQuality" type="range" min="10" max="30" step="1" value="20" disabled>
+<p class="note">10 = higher quality / larger frames; 30 = smaller frames / more compression. Only modes supported by the connected camera are available.</p>
+<div class="row"><button id="cameraLamp" type="button" aria-pressed="false" disabled>Turn light ON</button><span id="cameraLampState" class="note" role="status">Light: awaiting confirmation (default OFF)</span></div>
+<p class="note">The light turns on only when you press its button. It defaults OFF at boot and switches OFF on physical Ethernet link loss. Live MJPEG, one viewer. FPS is frames sent, not a promised recording frame rate. Video and camera settings remain available while actuator channels are disabled.</p></section>
+<section><h2>Telemetry</h2><pre id="telemetry">Waiting for controller</pre><p class="note">Battery voltage only—not cell protection or charge percentage. Depth remains unavailable until its electrical interface and calibration are verified. SR04M ranging is air-calibrated, not verified underwater sonar.</p></section>
+</div><div>
+<section><h2>Hardware setup</h2><p class="note">Start with only the parts you have connected. These settings are RAM-only: a controller reboot disables every part. Losing the control connection disables actuator channels; sensor settings may remain enabled. Nothing is restored automatically by this page.</p>
+<pre id="hardwareState">Waiting for reported setup</pre>
+<button id="loadConfiguration" type="button" disabled>Copy reported setup into draft</button>
+<fieldset><legend>Proposed sensors</legend><label><input id="cfgMpu" type="checkbox" disabled>MPU6050</label><label><input id="cfgSonar" type="checkbox" disabled>SR04M trigger / echo</label><label><input id="cfgAds" type="checkbox" disabled>ADS1115 · battery / depth inputs</label></fieldset>
+<fieldset><legend>Proposed actuator channels</legend><label><input id="cfgLeft" type="checkbox" disabled>Left ESC</label><label><input id="cfgRight" type="checkbox" disabled>Right ESC</label><label><input id="cfgPump" type="checkbox" disabled>Pump driver</label></fieldset>
+<label class="note"><input id="wiringAck" type="checkbox" disabled>I changed wiring with power OFF, then checked the assigned pins, polarity, common ground and 3.3 V signal compatibility.</label>
+<label class="note"><input id="actuatorAck" type="checkbox" disabled>For the actuator channels selected above, I checked ESC 1000 µs idle / pump OFF wiring and prepared the connected loads safely. These are my checks, not automatic hardware verification.</label>
+<button id="applyConfiguration" type="button" disabled>Apply setup · stops all outputs</button>
+<p id="commissionState" class="note" role="status">Draft is empty. No hardware is enabled by loading this page.</p>
+<p class="note">After setup changes, wait for the five-second startup gate. A software-ready ESC is not proof that the physical ESC armed correctly.</p>
+</section>
+<section><h2>Voltage and depth calibration</h2><p class="note">Raw ADS1115 readings can be inspected before calibration. Enable converted readings only after checking the electrical interface and measured scale.</p>
+<button id="loadCalibration" type="button" disabled>Copy reported calibration into draft</button>
+<label for="batteryRatio">Battery divider ratio</label><input id="batteryRatio" type="number" min="1" max="20" step="0.001" value="5" disabled>
+<label for="batteryGain">Battery correction gain</label><input id="batteryGain" type="number" min="0.5" max="2" step="0.001" value="1" disabled>
+<label class="note"><input id="batteryVerified" type="checkbox" disabled>I checked the battery divider and voltage scale with a meter.</label>
+<div class="row"><div><label for="depthV4">ADC voltage at 4 mA</label><input id="depthV4" type="number" min="0" max="3.3" step="0.001" value="0" disabled></div><div><label for="depthV20">ADC voltage at 20 mA</label><input id="depthV20" type="number" min="0" max="3.3" step="0.001" value="1" disabled></div></div>
+<label for="depthRange">Depth range at 20 mA · metres</label><input id="depthRange" type="number" min="0.1" max="100" step="0.1" value="5" disabled>
+<label class="note"><input id="depthVerified" type="checkbox" disabled>I checked the depth sensor supply, 4–20 mA interface and both calibration points.</label>
+<label class="note"><input id="calibrationAck" type="checkbox" disabled>I reviewed these values. Applying them stops outputs; the displayed defaults are not a measured calibration.</label>
+<button id="applyCalibration" type="button" disabled>Apply calibration · stops all outputs</button>
+<pre id="calibrationState">No reported calibration</pre>
+</section>
+<section><h2>Bench controls</h2><label class="note"><input id="enable" type="checkbox">Enable this session’s controls. Thrusters are safely immersed and the area is clear.</label><p class="note">Enabling this checkbox does not start anything. Press and hold a control to command an output. Release, tab switching or lost communication stops commands.</p>
+<label for="left">Left thruster <output id="leftValue">1000 µs</output></label><input id="left" type="range" min="1000" max="1800" step="25" value="1000">
+<label for="right">Right thruster <output id="rightValue">1000 µs</output></label><input id="right" type="range" min="1000" max="1800" step="25" value="1000">
+<button id="thrusters" class="hold" disabled>Hold to run thrusters</button>
+<div class="ballast-controls"><button id="pumpFill" class="hold" disabled>Hold to FILL ballast</button><button id="pumpEmpty" class="hold" disabled>Hold to EMPTY ballast</button></div>
+<p class="note">Fill pumps water into the bag; Empty pumps it back out. If the physical flow is reversed, swap the pump's M+ and M− wires with power OFF.</p>
+<p class="note">Configured ESC idle: 1000 µs. Firmware readiness is not confirmation that either ESC has armed.</p>
+</section>
+<section><button id="disarm" type="button">Disable actuator channels</button><p id="message" role="status" aria-live="polite">Controls are off.</p><pre id="outputs">No controller status</pre><p class="note">STOP sends idle commands. Disable actuator channels also removes their software enablement. Neither is a physical emergency disconnect. Use Disable to reset an unconfirmed setup request before deliberately trying again.</p></section>
+</div></main>
+<script src="/app.js"></script>
+</body></html>
