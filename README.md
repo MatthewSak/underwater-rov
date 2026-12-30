@@ -4,7 +4,7 @@
 
 I designed, built, and pool-tested a modular remotely operated vehicle with live browser video, two ESP32s, and an Ethernet tether. I used a narrow PVC hull and a removable sled so I could service the electronics and ballast plumbing on the bench.
 
-[Watch the 2 m pool test](https://matthewsakhno.com/rov-pool-test-video/) · [3D assembly](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/#full-auv-model) · [Firmware and pilot console](firmware/README.md) · [Mechanical CAD](mechanical/README.md) · [Engineering report](docs/engineering-report.pdf)
+[Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [3D assembly](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/#full-auv-model) · [Firmware and pilot console](firmware/README.md) · [Mechanical CAD](mechanical/README.md) · [Engineering report](docs/engineering-report.pdf)
 
 [ESP32/W5500 tether recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tether-recovery/) · Stop acknowledgement, idle reconnect, and reproducible host tests.
 
