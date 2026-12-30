@@ -31,8 +31,6 @@ sh firmware/tests/run.sh
 
 <img src="docs/diagrams/tethered-rov-architecture.png" width="476" alt="The main ESP32 receives camera frames over SPI and reads sensors, drives the thrusters and ballast pump, and exchanges data with the browser over the W5500 tether.">
 
-[Editable diagram source](docs/diagrams/tethered-rov-architecture.mmd)
-
 An ESP32-CAM captures JPEG frames and sends them over SPI to the main ESP32. That controller drives the thrusters and ballast pump, reads the sensors, and uses a W5500 Ethernet interface to communicate with a laptop. The browser combines the camera feed, controls, and telemetry.
 
 A console outage test recovered video and brought the controller back to idle without rebooting either ESP32. I designed link recovery to clear old commands and wait for fresh pilot input. Repeated recovery tests with battery power and actuator loads are still ahead.
