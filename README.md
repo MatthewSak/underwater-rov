@@ -4,7 +4,7 @@
 
 I designed, built, and pool-tested a modular remotely operated vehicle with live browser video, two ESP32s, and an Ethernet tether. I used a narrow PVC hull and a removable sled so I could service the electronics and ballast plumbing on the bench.
 
-[Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [Firmware and pilot console](firmware/README.md) · [Engineering report](docs/engineering-report.pdf) · [Mechanical CAD](mechanical/README.md)
+[Watch the 2 m pool test](https://matthewsakhno.com/rov-pool-test-video/) · [3D assembly](https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/#full-auv-model) · [Firmware and pilot console](firmware/README.md) · [Mechanical CAD](mechanical/README.md) · [Engineering report](docs/engineering-report.pdf)
 
 [ESP32/W5500 tether recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tether-recovery/) · Stop acknowledgement, idle reconnect, and reproducible host tests.
 
@@ -16,6 +16,16 @@ I designed, built, and pool-tested a modular remotely operated vehicle with live
 | Drive | Twin thrusters with differential steering |
 | Ballast | Reversible pump and nominal 500 mL flexible bag |
 | Control link | Ethernet video, commands, and telemetry over a single tether |
+
+## Run the host checks
+
+From the repository root, use a C++17 compiler, Python 3, and Node.js. The checks exercise tether packet framing, command safety logic, and browser controls with a simulated controller.
+
+```sh
+sh firmware/tests/run.sh
+```
+
+[Pilot console setup](firmware/README.md#run-the-console-and-host-tests) · [Simulation reproduction](simulation/README.md#reproduce-the-calculation-and-flow-studies) · [GitHub Actions results](https://github.com/MatthewSak/underwater-rov/actions/workflows/host-tests.yml)
 
 ## How it works
 
