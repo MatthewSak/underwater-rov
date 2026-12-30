@@ -29,13 +29,9 @@ sh firmware/tests/run.sh
 
 ## How it works
 
-```mermaid
-flowchart LR
-    Camera["ESP32-CAM<br/>JPEG capture"] -->|"SPI frames"| Control["ESP32<br/>Control and telemetry"]
-    Sensors["Depth, heading,<br/>battery and leak inputs"] --> Control
-    Control -->|"Actuator commands"| Motion["Twin thrusters<br/>and ballast pump"]
-    Control <-->|"W5500 Ethernet tether"| Browser["Pilot laptop<br/>Browser console"]
-```
+<img src="docs/diagrams/tethered-rov-architecture.png" width="476" alt="The main ESP32 receives camera frames over SPI and reads sensors, drives the thrusters and ballast pump, and exchanges data with the browser over the W5500 tether.">
+
+[Editable diagram source](docs/diagrams/tethered-rov-architecture.mmd)
 
 An ESP32-CAM captures JPEG frames and sends them over SPI to the main ESP32. That controller drives the thrusters and ballast pump, reads the sensors, and uses a W5500 Ethernet interface to communicate with a laptop. The browser combines the camera feed, controls, and telemetry.
 

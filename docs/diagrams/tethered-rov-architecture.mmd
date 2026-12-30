@@ -1,0 +1,5 @@
+flowchart LR
+    Camera["ESP32-CAM<br/>JPEG capture"] -->|"SPI frames"| Control["ESP32<br/>Control and telemetry"]
+    Sensors["Depth, heading,<br/>battery and leak inputs"] --> Control
+    Control -->|"Actuator commands"| Motion["Twin thrusters<br/>and ballast pump"]
+    Control <-->|"W5500 Ethernet tether"| Browser["Pilot laptop<br/>Browser console"]
