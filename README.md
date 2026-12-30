@@ -4,7 +4,7 @@
 
 I designed, built, and pool-tested a modular remotely operated vehicle with live browser video, two ESP32s, and an Ethernet tether. I used a narrow PVC hull and a removable sled so I could service the electronics and ballast plumbing on the bench.
 
-[Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [Firmware and pilot console](firmware/README.md) · [Engineering report](docs/engineering-report.pdf)
+[Watch the shallow-water test](https://matthewsakhno.com/rov-pool-test-video/) · [Firmware and pilot console](firmware/README.md) · [Engineering report](docs/engineering-report.pdf) · [Mechanical CAD](mechanical/README.md)
 
 [ESP32/W5500 tether recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tether-recovery/) · Stop acknowledgement, idle reconnect, and reproducible host tests.
 
@@ -64,4 +64,5 @@ The left plot compares four viscous CFD cases at **0.30 m/s**. The right plot sh
 - [Simulation inputs, outputs, and reproduction notes](simulation/README.md)
 - [Full SU2 simulation archive with volume meshes](https://github.com/MatthewSak/underwater-rov/releases/tag/simulation-record-v1)
 
-- [Original project media and mechanical viewer files](media/README.md)
+- [Mechanical CAD assembly and print parts](mechanical/README.md)
+- [Project photos and test replay](media/README.md)
