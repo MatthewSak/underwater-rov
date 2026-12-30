@@ -16,7 +16,7 @@ These are the original files from the [public ROV case study](https://matthewsak
 - Copy the hydrodynamics folder and run `python3 analysis.py` from that copy. The script reads `geometry.json` and writes `analysis.json` and `speed-sweep.csv`.
 - Extract the viscous archive and follow its `REPRODUCE.txt`. It documents SU2 8.5.0, geometry restoration, remeshing, case inputs, and the saved solver iteration counts. Run the solver on a copy of a case to preserve its published outputs. Each vehicle case includes history, surface results, and audit records. The public package supplies inputs for remeshing and sampled fields for inspection.
 - Extract the potential-flow archive and follow `README.txt` and `requirements.txt`. Its scripts generate the calculation envelope, benchmark the panel solver, and regenerate the study results and streamline checks under Python 3.12.
-- The structural PDF documents the elastic load cases and numerical checks.
+- The [structural PDF](structural/AUV-structural-study-v4.pdf) documents the elastic load cases and numerical checks. The [LaTeX source](structural/AUV-structural-study-v4.tex) builds with `tectonic AUV-structural-study-v4.tex` from `simulation/structural/`.
 
 The original hydrodynamics script reproduced the published analysis JSON and all seven CSV rows in a clean working directory. The full viscous release includes the archive's original SHA-256 digest.
 

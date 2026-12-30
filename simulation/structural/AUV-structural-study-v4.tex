@@ -1,0 +1,121 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=960bp,paperheight=640bp,
+  left=48bp,right=48bp,top=40bp,bottom=52bp]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,tikz,hyperref,fancyhdr}
+\usepackage[T1]{fontenc}
+
+\definecolor{ink}{HTML}{222326}
+\definecolor{muted}{HTML}{5E6670}
+\definecolor{pagenumber}{HTML}{858E98}
+\definecolor{rust}{HTML}{A2472C}
+\definecolor{link}{HTML}{0066CC}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=link,
+  pdftitle={AUV structural study - pressure closures and twin-thruster mounts},
+  pdfauthor={Matthew Sakhno}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8bp}
+\setlength{\tabcolsep}{9bp}
+\setlength{\footskip}{30bp}
+\setlength{\headheight}{0bp}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[R]{\small\color{pagenumber}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\color{ink}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\pagetitle}[1]{%
+  {\color{ink}\fontsize{30bp}{36bp}\selectfont\bfseries #1\par}\vspace{8bp}}
+\newcommand{\sectiontitle}[1]{%
+  {\color{ink}\fontsize{19bp}{23bp}\selectfont\bfseries #1\par}}
+\newcommand{\bodytext}[1]{{\color{muted}\fontsize{15bp}{21bp}\selectfont #1\par}}
+
+% The original six figure sheets were raster images. Their published pixels,
+% including labels, legends, and annotations, are retained as figure assets.
+\newcommand{\figurepage}[1]{%
+  \thispagestyle{empty}%
+  \noindent\begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,outer sep=0pt,anchor=south west] at ([yshift=28bp]current page.south west)
+      {\includegraphics[width=960bp]{figures/#1}};
+    \node[inner sep=0pt,outer sep=0pt,anchor=base west,text=pagenumber,
+      font=\fontsize{10bp}{10bp}\selectfont]
+      at ([xshift=896bp,yshift=13bp]current page.south west) {\thepage};
+  \end{tikzpicture}%
+  \null\newpage
+}
+
+\begin{document}
+\figurepage{01-full-vehicle-stress.png}
+\figurepage{02-dome.png}
+\figurepage{03-front-closure.png}
+\figurepage{04-rear-plug.png}
+\figurepage{05-motor-mounts.png}
+\figurepage{06-skin-core-assumption.png}
+
+\pagetitle{Calculated response}
+\bodytext{Linear elastic component models, solved independently. The assembled view is a registered result montage, not one coupled contact model.}
+
+{\fontsize{14bp}{21bp}\selectfont
+\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}YYYY@{}}
+\toprule
+\textbf{Component} & \textbf{Load case} & \textbf{Max movement} & \textbf{Stress field} \\
+\midrule
+PVC hull & 15 m pressure & 0.064 mm & 2.19 MPa* \\
+Dome & 15 m pressure & 0.012 mm & Principal stress \\
+Front closure & 1.155 kN axial resultant & 0.052 mm & Von Mises \\
+Rear plug & 1.155 kN axial resultant & 0.084 mm & Von Mises \\
+Motor mounts & 20 N per side + moment & 0.470 mm & Von Mises \\
+\bottomrule
+\end{tabularx}\par}
+
+\bodytext{*Hull stress is the verified inner-wall midspan value, not the restraint-sensitive end peak. Component plots show nodal-extrapolated stresses; averaging across skin/core interfaces and ideal restraints affect local peaks.}
+
+\sectiontitle{Numerical checks}
+\noindent\begin{minipage}[t]{0.475\linewidth}
+  \bodytext{Applied forces balance support reactions to better than 0.001\%. All sampled quadratic-element Jacobians are positive. The hull matches the cylinder stress solution within 0.054\%.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.475\linewidth}
+  \bodytext{Maximum displacement changes between two meshes: dome: 0.0\%; front: 11.8\%; rear: 1.8\%; tail: 3.9\%. The front closure remains mesh-sensitive. Fracture stresses are not established.}
+\end{minipage}
+
+\newpage
+\pagetitle{Failure screening and assumptions}
+\noindent\begin{minipage}[t]{0.475\linewidth}
+  \sectiontitle{Pressure boundary}
+  \bodytext{PVC: E = 3,200 MPa, Poisson ratio 0.40. Dome: user-confirmed acrylic and 3 mm wall, 80 mm diameter taken from the CAD. E = 2,800 MPa and Poisson ratio 0.35 remain representative material assumptions.}
+  \bodytext{At 15 m, the nominal load on a 100 mm end closure is 1.16 kN. The generic unsupported-pipe buckling estimate is 225 kPa; an illustrative duration/ovality sensitivity reduces it to about 153 kPa, close to the applied 147 kPa.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.475\linewidth}
+  \sectiontitle{Printed parts and joints}
+  \bodytext{Approximate 1.25 mm PLA skin with E = 2,000 MPa and a weak core with E = 200 MPa; Poisson ratio 0.35. The core modulus is an assumed sensitivity value, not a measured property or an infill-percentage conversion.}
+  \bodytext{The saved rear-plug profile has three walls and 10\% infill. Toolpaths, voids, layer adhesion, creep and water aging are not explicitly modeled. Attachments are ideally fixed; the confirmed rubber sleeve and two hose clamps are not simulated as contact.}
+\end{minipage}
+
+\vspace{12bp}
+{\color{rust}\fontsize{22bp}{27bp}\selectfont\bfseries
+  A break depth cannot be assigned from these elastic results\par}
+\bodytext{Dome cracking, printed-layer fracture, hull buckling, adhesive separation, cable-potting failure and O-ring leakage need different failure criteria. No calibrated strength/damage model or complete-assembly pressure validation is available. Seal leakage may occur before any visible structural failure.}
+\bodytext{15 m is an analysis load case, not an approved operating depth. The tail case is an illustrative mounting load, not a measured U2 thrust limit. Purchased motors, cosmetic fairing, spacer, clamps and seals are not strength-validated here.}
+
+\newpage
+\pagetitle{Reproducibility}
+\sectiontitle{Geometry and solver}
+\bodytext{Existing front-plug, rear-plug v3 and straight-cone tail v8 release CAD. Assumed analytic dome matched to the portfolio assembly. CalculiX 2.22: quadratic C3D20R hull elements and C3D10 component elements. Gmsh 4.15.2 meshing. Independent component supports deliberately replace unresolved contacts.}
+
+\sectiontitle{Study files}
+\bodytext{Full-vehicle and component PNG/WebP images are provided for the portfolio. Input decks, calculated fields, geometry/force checks and scripts are retained in the local study directory. The original portfolio and CAD print releases are unchanged.}
+
+\sectiontitle{References}
+{\fontsize{15bp}{21bp}\selectfont
+  \href{https://www.dhondt.de/}{CalculiX - solver documentation}\par
+  \href{https://gmsh.info/doc/texinfo/}{Gmsh - quadratic elements and mesh API}\par
+  \href{https://www.vinidex.com.au/resources/technical-resources/pvc-pressure-pipe/pvc-buckling/}{Vinidex - PVC external-pressure buckling guidance}\par
+  \href{https://www.leroymerlin.fr/produits/tube-pvc-evacuation-diam-100-mm-1m-64931454.html}{User-selected PERIPLAST drainage tube}\par}
+
+\bodytext{Material inputs are explicit modeling assumptions. No manufacturer material certificate or actual-build failure test was supplied.}
+\end{document}
