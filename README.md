@@ -58,7 +58,7 @@ The left plot compares four viscous CFD cases at **0.30 m/s**. The right plot sh
 
 ## Engineering report and project files
 
-[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
+[Engineering report (PDF)](docs/engineering-report.pdf) · [LaTeX source](docs/engineering-report.tex)
 
 - [ESP32 firmware, pilot console, and host tests](firmware/README.md)
 - [Simulation inputs, outputs, and reproduction notes](simulation/README.md)

@@ -41,4 +41,4 @@ The [ESP32/W5500 recovery guide](https://matthewsakhno.com/esp32-w5500-rov-tethe
 
 Both sketches compiled from this source with Arduino-ESP32 3.3.11 and the flags above. The integrated controller used 685,105 bytes of flash and 50,696 bytes of global RAM. The camera target used 372,553 bytes of flash and 34,244 bytes of global RAM. The host checks passed for framing, browser controls, sensor handling, network recovery, and the SPI camera protocol.
 
-For measured tests, reproduced simulations and the system architecture, see the [engineering report](../docs/engineering-report.md).
+For measured tests, reproduced simulations and the system architecture, see the [engineering report](../docs/engineering-report.pdf).

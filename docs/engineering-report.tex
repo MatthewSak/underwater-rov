@@ -1,0 +1,199 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm]{geometry}
+\usepackage{XCharter}
+\usepackage{xcolor,graphicx,tabularx,booktabs,tikz}
+\usepackage{titlesec,enumitem,needspace,fancyhdr,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{1B2837}
+\definecolor{accent}{HTML}{106067}
+\definecolor{muted}{HTML}{506170}
+\definecolor{rulegray}{HTML}{C5D1D6}
+\definecolor{panel}{HTML}{F0F6F6}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Matthew Sakhno}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\titleformat{\section}{\normalfont\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\sffamily\textcolor{muted}{Matthew Sakhno \enspace / \enspace Engineering report}}
+\fancyfoot[R]{\footnotesize\sffamily\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\reportheading}[1]{%
+  \noindent{\small\sffamily\bfseries\color{accent} ENGINEERING REPORT}\par\vspace{4pt}
+  {\raggedright\fontsize{23}{27}\selectfont\bfseries #1\par}\vspace{4pt}
+  {\small\sffamily\href{https://matthewsakhno.com/}{Matthew Sakhno}}\par
+  \vspace{4pt}{\color{rulegray}\hrule height 0.6pt}\vspace{8pt}}
+
+% Diagram boxes use the same labels and directions as the published report.
+\tikzset{component/.style={draw=accent,fill=panel,rounded corners=3pt,
+      minimum height=11mm,text width=27mm,align=center,inner sep=2mm,font=\small\sffamily},
+    cable/.style={draw=accent,thick,-{Stealth}},
+    edgecaption/.style={font=\scriptsize\sffamily,text=muted,align=center,fill=white,inner sep=1pt}}
+\hypersetup{pdftitle={Tethered underwater ROV engineering report}}
+\begin{document}
+\reportheading{Tethered underwater ROV}
+
+\textbf{Independent project · 2026}
+
+\Needspace{3\baselineskip}\section*{Design objective}
+
+I designed and built a tethered vehicle that I could pilot from a laptop while watching its onboard camera and telemetry. The 700 mm PVC hull has a 94 mm bore, so the battery, controllers and ballast plumbing all had to pass through the same end opening. I built a removable sled around that constraint and kept the tail fairing separate from the sealed cable penetrations so I could revise the motor supports without rebuilding the pressure boundary.
+
+\begin{center}
+\includegraphics[width=0.57\linewidth]{report-figures/assembled-underwater-rov.jpg}\par
+\small\itshape Assembled tethered underwater vehicle
+\end{center}
+
+
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}Y@{}}
+\toprule
+\textbf{Design area} & \textbf{Implementation} \\
+\midrule
+Pressure boundary & PVC tube, end plugs, acrylic camera dome, O-rings and sealed penetrations \\
+Drive & Two independently driven thrusters for differential steering \\
+Ballast & Reversible pump and flexible bag with a nominal capacity of 500 mL \\
+Camera and control & ESP32-CAM for capture and a second ESP32 for control and sensing \\
+Pilot connection & W5500 Ethernet interface carrying camera frames, telemetry and commands over the tether \\
+\bottomrule
+\end{tabularx}}
+
+
+The flexible bag changes the vehicle’s mass while the hull’s external volume stays fixed. Early tests moved less water than expected. Installed fill volume depends on pump output, hose losses and how much the expanding bag compresses the trapped hull air. The bag capacity is a component rating. Measuring the amount of water actually transferred requires a test with the hull closed.
+
+\Needspace{3\baselineskip}\section*{Electronics and fault handling}
+
+
+\begin{center}
+\begin{tikzpicture}[node distance=7mm]
+  \node[component] (camera) at (0,0.9) {ESP32-CAM};
+  \node[component] (sensors) at (0,-0.9) {Pressure, battery and leak inputs};
+  \node[component] (control) at (6,0) {Main ESP32};
+  \node[component] (pilot) at (12,0.9) {Pilot browser};
+  \node[component] (actuators) at (12,-0.9) {Twin thrusters and ballast};
+  \draw[cable] (camera.east) -- node[edgecaption,above,sloped]
+    {JPEG frames over SPI} ([yshift=1.8mm]control.west);
+  \draw[cable] (sensors.east) -- ([yshift=-1.8mm]control.west);
+  \draw[draw=accent,thick,{Stealth}-{Stealth}] ([yshift=1.8mm]control.east)
+    -- node[edgecaption,above,sloped] {Ethernet tether\\over W5500} (pilot.west);
+  \draw[cable] ([yshift=-1.8mm]control.east)
+    -- node[edgecaption,below,sloped] {Commands to ESCs\\and pump} (actuators.west);
+\end{tikzpicture}\par
+\small\itshape Video, telemetry and control paths on the ROV.
+\end{center}
+
+
+The camera controller sends JPEG frames over a dedicated SPI link, leaving the other ESP32 to handle sensor reads and actuator control. The browser combines the camera feed, attitude display and pilot commands. The pressure probe's current output is conditioned for the ADC. I calibrated the battery voltage reading against a multimeter and saved an atmospheric zero for the pressure input.
+
+The console clears motion on control release or loss of fresh communication. On reconnect, the firmware discards stale commands, rebuilds Ethernet services and waits at idle for a new pilot input. A separate leak input latches a software stop for the thrusters and pump and displays a warning. The battery connection remains energized during that state.
+
+Both published sketches compiled with Arduino-ESP32 3.3.11 using their recorded operating configurations. Host checks passed for packet framing, pilot-console behavior, sensor handling, network recovery, and the SPI camera link. The \href{https://github.com/MatthewSak/underwater-rov/blob/main/firmware/README.md}{firmware index} records the exact build commands and memory use.
+
+\Needspace{3\baselineskip}\section*{Physical tests}
+
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}YY@{}}
+\toprule
+\textbf{Test} & \textbf{Published result} & \textbf{Next measurement} \\
+\midrule
+Bench camera receiver & Two runs totaling 500 JPEG frames at 800 × 600 and 7.42–7.56 fps. The largest frame-arrival gap was below 153 ms. & Browser display latency and in-water endurance \\
+Controlled console outage & Recovered the video and idle controller state without rebooting either ESP32 & Repeat on battery with the actuators loaded \\
+Early shallow-water integration & The \href{https://github.com/MatthewSak/underwater-rov/blob/main/media/AUV-dive-synchronized-v9.mp4}{silent replay} pairs the vehicle with the live pilot console. It shows the ballast emptying at about 0:21 and the hull pivot by 0:50. & Closed-hull ballast fill, trim and pump repeatability \\
+Later powered pool operation at 2 m & Observed no water ingress in those trials and exercised prototype depth and heading hold with video and telemetry running & Repeated seal checks, pressure calibration at known depths and measured hold error \\
+\bottomrule
+\end{tabularx}}
+
+
+The \href{https://matthewsakhno.com/rov-pool-test-video/}{shallow-water watch page} describes the early clip. The subsequent 2 m pool tests are covered in the \href{https://matthewsakhno.com/engineering-a-modular-autonomous-underwater-vehicle/\#pool-testing}{full build log}.
+
+\Needspace{3\baselineskip}\section*{Numerical studies}
+
+\Needspace{3\baselineskip}\subsection*{Viscous flow and the light housing}
+
+I compared the faired light housing with the same torch mounted on simple supports using steady incompressible RANS in SU2 8.5.0. Both variants used 0.30 m/s flow at zero incidence. The model uses open thruster ducts and an untethered exterior assembly.
+
+{\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}YY@{}}
+\toprule
+\textbf{Trial} & \textbf{Faired light} & \textbf{Exposed light} \\
+\midrule
+10.67 mm nominal near-body spacing & 0.433 N & 0.423 N \\
+8 mm nominal near-body spacing & 0.406 N & 0.372 N \\
+6 mm nominal near-body spacing & 0.405 N & 0.372 N \\
+Larger domain, 8 mm nominal near-body spacing & 0.410 N & 0.366 N \\
+\bottomrule
+\end{tabularx}}
+
+
+The force estimates in the table are computational screening results. They motivated further testing of the housing geometry. The case histories preserve the residuals and force drift. The near-wall treatment still needs validation, and the mesh sequence has yet to establish asymptotic convergence. A paired tow test with matched speed, immersion and trim would help resolve the effect of the housing.
+
+\Needspace{3\baselineskip}\subsection*{Potential flow and the external envelope}
+
+The source-panel calculation uses a simplified external envelope in steady, inviscid flow at 0.30 m/s. I used an analytical sphere check and compared the 3,000-, 5,000- and 10,000-panel vehicle calculations using the same fixed probes. The published sphere check reported an RMS velocity error of 1.16\% of freestream velocity. Refining the vehicle calculation from 5,000 to 10,000 panels changed the probe velocities by 0.78\% RMS of freestream velocity. That comparison measures numerical sensitivity for the chosen envelope. Local pressure peaks remain resolution-sensitive.
+
+\Needspace{3\baselineskip}\subsection*{Structural load paths}
+
+The structural report studies a 147.1 kPa freshwater pressure differential, equivalent to a 15 m analysis case, and a separate illustrative 20 N load per motor mount. It follows the load through the PVC tube and covers idealized models of the front closure, acrylic dome, rear plug and tail supports. The modeled tube midspan had 2.19 MPa von Mises stress and 0.028 mm inward radial movement under the stated assumptions. The front closure was sensitive to mesh refinement.
+
+The physical operating evidence in the build log comes from powered pool trials at 2 m. Pressure capacity, sealing, buckling, printed-layer behavior and retention require additional validation before assigning an operating-depth limit.
+
+\Needspace{3\baselineskip}\section*{Repository files and reproduction}
+
+\begin{itemize}
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/simulation/README.md}{Simulation index} lists the original public calculation data, solver packages, external assembly and structural report.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/firmware/README.md}{Firmware and pilot console} includes the recorded ESP32 controller and ESP32-CAM sketches, browser interface, local server, and host tests. The firmware README records the build targets and flags.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/tree/main/simulation/hydrodynamics}{Hydrodynamic calculations} run with \texttt{python3 analysis.py} in a working copy containing \texttt{geometry.json}. This regenerates the JSON and CSV outputs.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/simulation/viscous/viscous-study.zip}{Viscous study archive} includes the case files and \texttt{REPRODUCE.txt} for SU2. It documents the frozen iteration limits, saved audits and geometry restoration steps. Copy a case before a rerun to preserve the published outputs.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/releases/tag/simulation-record-v1}{Full viscous simulation release} preserves the complete archive with volume meshes, volume fields, and streamline samples.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/simulation/potential-flow/potential-flow-study.zip}{Potential-flow archive} includes the solver, mesh study, \texttt{requirements.txt} and commands in \texttt{README.txt}. The verification includes the sphere benchmark and streamline clearance checks.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/simulation/models/AUV-full-external-assembly-20261006.glb}{External assembly model} shows the published design packaging. Its CAD proxies are used for visual context and, where documented, as input for the computational envelope.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/simulation/structural/AUV-structural-study-v4.pdf}{Structural study} records the cases, material assumptions, verification and elastic outputs.
+
+\item
+
+\href{https://github.com/MatthewSak/underwater-rov/blob/main/media/README.md}{Media index} identifies the original assembly image, early silent video and its poster.
+
+\end{itemize}
+
+The downloadable archives retain their original software notices and references, including the SU2 LGPL notice accompanying the disclosed solver patch.
+
+\Needspace{3\baselineskip}\section*{Source files and CAD}
+
+\href{https://github.com/MatthewSak/underwater-rov/tree/main/mechanical}{Mechanical CAD and reference meshes}\quad · \quad \href{https://github.com/MatthewSak/underwater-rov/tree/main/firmware}{Firmware and host tests}
+
+\end{document}
